@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "waltrack-mcp",
+  "display_name": "Waltrack",
+  "version": "0.1.0",
+  "description": "Waltrack Walmart price tracking API for Claude.",
+  "long_description": "Track Walmart prices and products with a scheduled watchlist, price history and alerts.\n\nWalmart® is a registered trademark of Walmart Apollo, LLC. Waltrack is not affiliated with, endorsed or sponsored by Walmart.",
+  "author": {
+    "name": "Waltrack",
+    "email": "contact@waltrack.dev",
+    "url": "https://www.waltrack.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/waltrack/waltrack-mcp"
+  },
+  "homepage": "https://www.waltrack.dev",
+  "documentation": "https://github.com/waltrack/waltrack-mcp#readme",
+  "support": "mailto:contact@waltrack.dev",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "WALTRACK_API_KEY": "${user_config.WALTRACK_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "check_product",
+      "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=t…"
+    },
+    {
+      "name": "untrack_product",
+      "description": "Removes the product and its price history."
+    },
+    {
+      "name": "get_account",
+      "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on…"
+    },
+    {
+      "name": "get_item_history",
+      "description": "Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is…"
+    },
+    {
+      "name": "get_price_history",
+      "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this item ID on this marketplace, including those made before you added it, so a product…"
+    },
+    {
+      "name": "list_products",
+      "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with item_id (and marketplace) to know if a product is tracked, or with filter to get the same lis…"
+    },
+    {
+      "name": "search_walmart",
+      "description": "Walmart search results (sponsored included), to find the item ID of a product. Free, limited to 30 searches per hour."
+    },
+    {
+      "name": "track_product",
+      "description": "Adds an item ID, a Walmart link or a short link (walmrt.us) to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wa…"
+    },
+    {
+      "name": "update_product",
+      "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active o…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "waltrack",
+    "walmart",
+    "price-tracking",
+    "price-history",
+    "walmart-price-tracker"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "WALTRACK_API_KEY": {
+      "type": "string",
+      "title": "Waltrack API key",
+      "description": "Your API key from https://www.waltrack.dev/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

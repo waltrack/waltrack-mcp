@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.waltrack/mcp",
+  "title": "Waltrack",
+  "description": "Track Walmart prices and products with a scheduled watchlist, price history and alerts.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.waltrack.dev",
+  "repository": {
+    "url": "https://github.com/waltrack/waltrack-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@waltrack/mcp",
+      "version": "0.1.0",
+      "environmentVariables": [
+        {
+          "name": "WALTRACK_API_KEY",
+          "description": "Waltrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.waltrack.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Waltrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
