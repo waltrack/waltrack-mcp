@@ -1,5 +1,7 @@
 # Waltrack MCP Server
 
+[![waltrack/waltrack-mcp MCP server](https://glama.ai/mcp/servers/waltrack/waltrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/waltrack/waltrack-mcp)
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [Waltrack](https://www.waltrack.dev) Walmart price tracking API.
 
 Track Walmart prices and products with a scheduled watchlist, price history and alerts.
