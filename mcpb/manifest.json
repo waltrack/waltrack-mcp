@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "waltrack-mcp",
   "display_name": "Waltrack",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Waltrack Walmart price tracking API for Claude.",
   "long_description": "Track Walmart prices and products with a scheduled watchlist, price history and alerts.\n\nWalmart® is a registered trademark of Walmart Apollo, LLC. Waltrack is not affiliated with, endorsed or sponsored by Walmart.",
   "author": {
@@ -45,7 +45,7 @@
     },
     {
       "name": "get_item_history",
-      "description": "Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is…"
+      "description": "Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another cur…"
     },
     {
       "name": "get_price_history",

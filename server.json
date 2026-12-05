@@ -3,7 +3,7 @@
   "name": "dev.waltrack/mcp",
   "title": "Waltrack",
   "description": "Track Walmart prices and products with a scheduled watchlist, price history and alerts.",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "websiteUrl": "https://www.waltrack.dev",
   "repository": {
     "url": "https://github.com/waltrack/waltrack-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@waltrack/mcp",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "environmentVariables": [
         {
           "name": "WALTRACK_API_KEY",

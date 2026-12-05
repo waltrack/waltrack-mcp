@@ -75,7 +75,7 @@ export const CATALOG: readonly EndpointEntry[] = [
     path: "/history",
     methods: ["GET"],
     description:
-      "Price history of any item ID. Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its first and l…",
+      "Price history of any item ID. Every price Waltrack read for an item ID on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's isn't part…",
     params: [
       {
         name: "item_id",
@@ -228,7 +228,7 @@ export const CATALOG: readonly EndpointEntry[] = [
         name: "product",
         type: "string",
         required: true,
-        description: "item ID (17835006350) or Walmart product link",
+        description: "item ID (17835006350) or Walmart product link.",
       },
       {
         name: "marketplace",
@@ -298,7 +298,6 @@ export const CATALOG: readonly EndpointEntry[] = [
         required: false,
         description:
           "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
-        default: 1440,
       },
       {
         name: "alert_on_drop",
@@ -311,7 +310,8 @@ export const CATALOG: readonly EndpointEntry[] = [
         name: "paused",
         type: "boolean",
         required: false,
-        description: "Stop checking (and charging) for now; false resumes",
+        description:
+          "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)",
       },
     ],
     hints: {
