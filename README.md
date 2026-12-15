@@ -1,5 +1,7 @@
 # Waltrack MCP Server
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-waltrack-waltrack-mcp-124bc7ab/badge.svg)](https://www.tensorblock.co/mcp/servers/github-waltrack-waltrack-mcp-124bc7ab)
+
 [![waltrack/waltrack-mcp MCP server](https://glama.ai/mcp/servers/waltrack/waltrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/waltrack/waltrack-mcp)
 
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [Waltrack](https://www.waltrack.dev) Walmart price tracking API.
